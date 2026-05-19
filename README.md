@@ -47,7 +47,17 @@ Before you begin, ensure you have installed:
 flutter doctor  # Verify your Flutter installation
 ```
 
-## 📦 Installation
+## � Quick Download
+
+**Want to try NutriSense AI right away?**
+
+Download the latest debug APK directly:
+
+👉 **[Download NutriSense AI APK](https://drive.google.com/file/d/1zRM1frxSTeu1-tG2br3bQsLVPvB1TC3M/view?usp=sharing)**
+
+> Requires Android 8.0 (API 26) or higher. Simply download and install to your Android device.
+
+## �📦 Installation
 
 1. **Clone the repository**
 
