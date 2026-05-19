@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "578463388669",
+    "project_id": "nutrisense-ai-78d15",
+    "storage_bucket": "nutrisense-ai-78d15.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:578463388669:android:49e99aed93d1ece7adbf94",
+        "android_client_info": {
+          "package_name": "com.nutrisense.nutrisense_ai"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "578463388669-1d6upj7p3jimf9nhjfsokitko7mtv00t.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.nutrisense.nutrisense_ai",
+            "certificate_hash": "733dea1fdbd230a3096783daa725774423905fb2"
+          }
+        },
+        {
+          "client_id": "578463388669-o8nof7kf3slt966193ntvrk5nj10hadk.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB-ECrLLsLCKdNx3PJlT-0QGTwQwLpNABw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "578463388669-o8nof7kf3slt966193ntvrk5nj10hadk.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
