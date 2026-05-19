@@ -52,6 +52,7 @@ flutter doctor  # Verify your Flutter installation
 **Want to try NutriSense AI right away?**
 
 Download the latest debug APK directly:
+No ai features will work only for demo
 
 👉 **[Download NutriSense AI APK](https://drive.google.com/file/d/1zRM1frxSTeu1-tG2br3bQsLVPvB1TC3M/view?usp=sharing)**
 
