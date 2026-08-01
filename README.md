@@ -1,274 +1,319 @@
-# NutriSense AI
+<div align="center">
 
-A intelligent nutrition tracking and meal planning Flutter application powered by AI. NutriSense AI helps users manage their dietary habits, receive personalized nutrition reminders, and track metabolic health through an intuitive mobile interface.
+# 🥗 NutriSense AI
 
-## 📋 Features
+### Intelligent Nutritional Tracking, Meal Logging & Health Analytics Platform
 
-- **AI-Powered Meal Recognition**: Capture images of meals for automatic nutritional analysis
-- **Personalized Reminders**: Schedule custom nutrition and hydration reminders
-- **Real-time Notifications**: High-priority metabolic health alerts
-- **User Authentication**: Secure Google Sign-in and email-based authentication via Firebase
-- **Cloud Synchronization**: Seamless data sync across devices using Firebase Firestore
-- **PDF Generation**: Export nutrition reports and meal histories
-- **Offline Support**: Local data storage with Firebase sync
-- **Responsive UI**: Beautiful, intuitive interface optimized for mobile
+[![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B.svg?logo=flutter&logoColor=white)](https://flutter.dev/)
+[![Dart](https://img.shields.io/badge/Dart-3.x-0175C2.svg?logo=dart&logoColor=white)](https://dart.dev/)
+[![Firebase](https://img.shields.io/badge/Firebase-Firestore_%26_Auth-FFCA28.svg?logo=firebase&logoColor=black)](https://firebase.google.com/)
+[![Gemini AI](https://img.shields.io/badge/Gemini_AI-Flash_Vision_1.5-8E44AD.svg?logo=google&logoColor=white)](https://deepmind.google/technologies/gemini/)
+[![Android](https://img.shields.io/badge/Android-Ready-3DDC84.svg?logo=android&logoColor=white)](https://android.com/)
+[![iOS](https://img.shields.io/badge/iOS-Ready-000000.svg?logo=apple&logoColor=white)](https://apple.com/)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-## 🛠️ Tech Stack
-
-- **Framework**: Flutter 3.x
-- **Language**: Dart
-- **Backend**: Firebase (Authentication, Firestore, Cloud Storage)
-- **State Management**: Provider / Bloc
-- **Local Notifications**: flutter_local_notifications
-- **UI Components**: Material Design 3
-- **Image Processing**: image_picker, Firebase Storage
-- **PDF Generation**: printing
-
-## 📱 Supported Platforms
-
-- **Android**: 8.0+ (API Level 26+)
-- **iOS**: 11.0+
-- **Web**: Experimental support
-- **macOS**: Experimental support
-
-## 🚀 Prerequisites
-
-Before you begin, ensure you have installed:
-
-- **Flutter**: 3.x or later ([Install Flutter](https://flutter.dev/docs/get-started/install))
-- **Dart**: Included with Flutter SDK
-- **Android Studio** (for Android development)
-- **Xcode** (for iOS development, macOS only)
-- **Git**: For version control
-
-### Development Dependencies
-
-```bash
-flutter doctor  # Verify your Flutter installation
-```
-
-## � Quick Download
-
-**Want to try NutriSense AI right away?**
-
-Download the latest debug APK directly:
-No ai features will work only for demo
-
-👉 **[Download NutriSense AI APK](https://drive.google.com/file/d/1zRM1frxSTeu1-tG2br3bQsLVPvB1TC3M/view?usp=sharing)**
-
-> Requires Android 8.0 (API 26) or higher. Simply download and install to your Android device.
-
-## �📦 Installation
-
-1. **Clone the repository**
-
-```bash
-git clone https://github.com/yourusername/nutrisense-ai.git
-cd nutrisense_ai
-```
-
-2. **Install Flutter dependencies**
-
-```bash
-flutter clean
-flutter pub get
-```
-
-3. **Configure Firebase**
-
-   a. Create a Firebase project at [Firebase Console](https://console.firebase.google.com/)
-   
-   b. Add Android app:
-      - Download `google-services.json` and place in `android/app/`
-   
-   c. Add iOS app:
-      - Download `GoogleService-Info.plist` and add to `ios/Runner/`
-
-4. **Generate required files**
-
-```bash
-dart run build_runner build --delete-conflicting-outputs
-```
-
-## 🔧 Configuration
-
-### Firebase Setup
-
-1. Enable Authentication methods:
-   - Email/Password
-   - Google Sign-in
-
-2. Create Firestore Database:
-   - Start in test mode (or configure security rules)
-   - Create collections: `users`, `meals`, `reminders`
-
-3. Configure Cloud Storage:
-   - Create a storage bucket for meal images
-
-### Android Configuration
-
-Update `android/app/build.gradle.kts`:
-
-```kotlin
-android {
-    compileSdk = 35
-    
-    defaultConfig {
-        targetSdk = 35
-        minSdk = 26
-    }
-}
-```
-
-### iOS Configuration
-
-Update `ios/Podfile`:
-
-```ruby
-post_install do |installer|
-  installer.pods_project.targets.each do |target|
-    flutter_additional_ios_build_settings(target)
-  end
-end
-```
-
-## 🏃 Running the App
-
-### Debug Mode
-
-```bash
-# Run on connected device or emulator
-flutter run
-
-# Run with specific device
-flutter run -d <device_id>
-
-# Hot reload during development
-r  # Hot reload
-R  # Hot restart
-q  # Quit
-```
-
-### Release Build
-
-**Android:**
-
-```bash
-flutter build apk --release
-flutter build appbundle --release
-```
-
-**iOS:**
-
-```bash
-flutter build ios --release
-```
-
-## 📂 Project Structure
-
-```
-lib/
-├── main.dart                    # Application entry point
-├── core/                        # Core utilities & constants
-│   ├── services/               # Firebase, notifications
-│   ├── constants/              # App-wide constants
-│   └── utils/                  # Helper functions
-├── features/                   # Feature-specific modules
-│   ├── auth/                   # Authentication
-│   ├── meals/                  # Meal tracking
-│   ├── reminders/              # Reminder management
-│   └── dashboard/              # Home screen
-├── models/                     # Data models
-├── services/                   # Business logic services
-│   ├── notification_service.dart
-│   ├── firebase_service.dart
-│   └── meal_recognition_service.dart
-└── widgets/                    # Reusable UI components
-
-android/                        # Android-specific files
-ios/                           # iOS-specific files
-web/                           # Web-specific files
-test/                          # Unit & widget tests
-```
-
-## 🧪 Testing
-
-```bash
-# Run all tests
-flutter test
-
-# Run tests with coverage
-flutter test --coverage
-
-# Run specific test file
-flutter test test/widget_test.dart
-```
-
-## 🔐 Security & Best Practices
-
-- ✅ Firebase Security Rules configured
-- ✅ Sensitive data stored securely
-- ✅ API keys managed via Firebase
-- ✅ User data encrypted in transit
-- ✅ Proper permission handling (Android 13+)
-
-## 🐛 Troubleshooting
-
-### Build Errors
-
-```bash
-# Clear build cache
-flutter clean
-
-# Regenerate dependencies
-flutter pub get
-
-# Update Gradle wrapper
-cd android && ./gradlew wrapper --gradle-version 8.0
-```
-
-### Firebase Connection Issues
-
-- Verify `google-services.json` is in correct location
-- Check Firebase project ID matches app package name
-- Ensure authentication methods are enabled
-
-### Notification Permission Issues
-
-- Grant POST_NOTIFICATIONS permission in app settings
-- Check Android 13+ notification channel configuration
-
-## 📝 Contributing
-
-1. Fork the repository
-2. Create feature branch: `git checkout -b feature/amazing-feature`
-3. Commit changes: `git commit -m 'Add amazing feature'`
-4. Push to branch: `git push origin feature/amazing-feature`
-5. Open Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 👥 Author
-
-**Your Name**
-- GitHub: [@yourusername](https://github.com/yourusername)
-- Email: your.email@example.com
-
-## 🤝 Support
-
-For support, email support@nutrisenseai.com or open an issue on GitHub.
-
-## 🔗 Useful Links
-
-- [Flutter Documentation](https://flutter.dev/docs)
-- [Firebase Documentation](https://firebase.google.com/docs)
-- [Dart Language](https://dart.dev)
-- [Material Design](https://m3.material.io)
+*An AI-driven mobile wellness companion built with Flutter and Firebase. Uses Gemini Multimodal AI to instantly analyze meal photos, estimate macronutrients, sync medical records, and generate personalized health insights.*
 
 ---
 
-**Last Updated**: May 2026
-**Flutter Version**: 3.x+
-**Dart Version**: 3.x+
+</div>
+
+## 📖 Detailed Project Overview
+
+**NutriSense AI** transforms daily health management by turning multi-modal data (meal snapshots, medical records, hydration, and activity) into actionable biometric intelligence[cite: 7]. Built on **Flutter** and powered by **Google Gemini AI**, the application eliminates manual nutrition logging[cite: 7].
+
+Users photograph their meals or medical reports[cite: 7]. NutriSense AI extracts granular nutritional compositions (Calories, Protein, Carbs, Fats, Micronutrients), flags potential allergen or dietary constraint conflicts, and syncs data to a cloud-backed Firestore database in real-time[cite: 7].
+
+---
+
+## ✨ Features Section
+
+* **📸 Multimodal AI Meal Scanning**: Photo-to-macro decomposition using Gemini Vision models (`ai_service.dart`, `ai_prompt.dart`)[cite: 7].
+* **📊 Comprehensive Health Analytics**: Interactive daily and weekly macro-tracking, hydration logs, and activity monitoring (`insights_screen.dart`, `analysis_screen.dart`)[cite: 7].
+* **🏥 Medical Record & Allergen Sync**: Upload and parse clinical PDF/image records to automatically adjust nutritional recommendations (`medical_records_screen.dart`)[cite: 7].
+* **🔔 Smart Reminders & Notifications**: Scheduled local notifications for meal tracking, water intake, and supplement schedules (`notification_service.dart`)[cite: 7].
+* **🎨 Glassmorphism & Modern UI**: Sleek, responsive theme featuring custom goal rings, shimmer loading states, and dark/light adaptive mode support (`app_theme.dart`, `glass_card.dart`)[cite: 7].
+* **📤 Premium Weekly Digest & Export**: Generate and share structured weekly progress cards with health coaches or friends (`weekly_report_service.dart`, `premium_share_card.dart`)[cite: 7].
+
+---
+
+## 🏗️ GitHub-Compatible Mermaid Architecture Diagram
+
+```mermaid
+graph TD
+    subgraph MobileClient [Flutter Mobile Client Application]
+        UI[Screen Views - lib/features/]
+        Providers[State Providers - ChangeNotifier / Riverpod]
+        Nav[App Router & Middleware - lib/core/navigation/]
+    end
+
+    subgraph CoreServices [Service & Utility Layer]
+        AIService[AI Service - lib/services/ai_service.dart]
+        DBService[Firestore Service - lib/services/firestore_service.dart]
+        NotifService[Notification Service - lib/services/notification_service.dart]
+    end
+
+    subgraph DataModels [Domain Models]
+        MealModel[MealEntry Model]
+        MedicalModel[MedicalRecord Model]
+        ProfileModel[UserProfile Model]
+        ActivityModel[ActivityEntry Model]
+    end
+
+    subgraph CloudInfrastructure [Firebase & External Cloud Services]
+        Auth[(Firebase Authentication)]
+        Firestore[(Cloud Firestore Database)]
+        Gemini[Google Gemini 1.5 Flash Vision AI API]
+    end
+
+    UI <--> Providers
+    Providers <--> Nav
+    Providers <--> CoreServices
+
+    CoreServices --> DataModels
+    AIService <-->|Multimodal Vision Requests| Gemini
+    DBService <-->|Sync Collections & User State| Firestore
+    UI <-->|User Auth State| Auth
+    NotifService -->|Local System Alerts| MobileClient
+
+```
+
+---
+
+## 🔄 Multimodal AI Meal Processing Pipeline
+
+```mermaid
+flowchart LR
+    A[Camera Capture / Photo Selection] --> B[Image Compression & Encoding]
+    B --> C[Construct Multimodal Prompt - ai_prompt.dart]
+    C --> D[POST Request to Gemini Vision API]
+    D --> E[Receive Raw JSON Response]
+    E --> F[AI Insight Parser - insight_parser.dart]
+    
+    subgraph Data Extraction & Validation
+        F --> F1[Macro Breakdown: Cal, Pro, Carb, Fat]
+        F --> F2[Micronutrients & Health Rating]
+        F --> F3[Allergen / Diet Conflict Flags]
+    end
+    
+    F1 --> G[Instantiate MealEntry Model]
+    F2 --> G
+    F3 --> G
+    G --> H[(Save to Firestore & Update Local State)]
+
+```
+
+---
+
+## 📸 Medical Record & Insight Sync Flow
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as App User
+    participant App as Flutter Mobile App
+    participant AI as Gemini AI Engine
+    participant DB as Cloud Firestore
+
+    User->>App: Upload Lab Report / Medical Document
+    App->>AI: Send Document Image + Medical Extraction Prompt
+    AI-->>App: Return Extracted Metrics (e.g., HbA1c, Cholesterol, Allergens)
+    App->>DB: Save MedicalRecord Entry
+    DB-->>App: Confirm State Update
+    App->>App: Re-calculate Target Macro & Diet Restriction Rules
+    App-->>User: Display Updated Profile & Meal Warning Guards
+
+```
+
+---
+
+## 📊 Feature Matrix
+
+| Feature | Mobile App (iOS/Android) | AI Auto-Processing | Offline Sync Support |
+| --- | --- | --- | --- |
+| **Photo-Based Macro Estimation** | ✅ | ✅ | ❌ |
+| **Manual Food Logging & Search** | ✅ | ❌ | ✅ |
+| **Hydration Tracking** | ✅ | ❌ | ✅ |
+| **Medical Record Parsing** | ✅ | ✅ | ❌ |
+| **Weekly AI Health Digest** | ✅ | ✅ | ✅ |
+| **Local Water & Meal Reminders** | ✅ | ❌ | ✅ |
+
+---
+
+## ⚡ Tech Stack
+
+* **Framework**: [Flutter 3.x](https://flutter.dev/) (Dart 3.x)
+
+
+* **State Management & Navigation**: Provider / Riverpod Pattern, `go_router` / Native Navigator
+
+
+* **Artificial Intelligence**: Google Gemini AI (`google_generative_ai`)
+
+
+* **Backend Cloud Services**: Firebase Authentication, Cloud Firestore
+
+
+* **Local Notifications**: `flutter_local_notifications`
+
+* **Theme & UI Controls**: Custom Glassmorphism, Google Fonts, Shimmer effects
+
+
+
+---
+
+## 📂 Complete Project Structure
+
+```text
+NutriSense-AI/
+├── android/                         # Android native config & Gradle files[cite: 7]
+│   └── app/
+│       └── google-services.json     # Firebase Android config[cite: 7]
+├── ios/                             # iOS native config & Xcode workspace[cite: 7]
+├── assets/                          # Static images & icons[cite: 7]
+├── lib/
+│   ├── core/                        # Core application framework[cite: 7]
+│   │   ├── navigation/
+│   │   │   └── app_router.dart      # Central application router[cite: 7]
+│   │   ├── utils/
+│   │   │   ├── ai_parser_utils.dart # JSON cleaning & string helpers[cite: 7]
+│   │   │   └── firebase_diagnostic_utils.dart # Firebase connection diagnostics[cite: 7]
+│   │   ├── ai_prompt.dart           # Structured prompt templates for Gemini AI[cite: 7]
+│   │   └── app_theme.dart           # Color palettes, typography, & themes[cite: 7]
+│   ├── features/                    # Feature modules (Clean Architecture)[cite: 7]
+│   │   ├── activity/                # Physical activity tracking screen[cite: 7]
+│   │   ├── analysis/                # Nutritional trends & chart views[cite: 7]
+│   │   ├── auth/                    # Login & registration flows[cite: 7]
+│   │   ├── food/                    # Meal logging, scanning, & detail views[cite: 7]
+│   │   ├── home/                    # Central daily dashboard view[cite: 7]
+│   │   ├── insights/                # Weekly digests & share card generator[cite: 7]
+│   │   ├── medical/                 # Clinical records & allergen config[cite: 7]
+│   │   ├── onboarding/              # Multi-step health goal wizard[cite: 7]
+│   │   ├── profile/                 # User preferences & settings[cite: 7]
+│   │   └── reminders/               # Local reminder manager[cite: 7]
+│   ├── models/                      # Immutable Dart data models[cite: 7]
+│   │   ├── activity_entry.dart      # Activity data structure[cite: 7]
+│   │   ├── hydration_entry.dart     # Water tracking model[cite: 7]
+│   │   ├── meal_entry.dart          # Meal & macro data model[cite: 7]
+│   │   ├── medical_record.dart      # Lab report model[cite: 7]
+│   │   ├── reminder_entry.dart       # Alert timing model[cite: 7]
+│   │   └── user_profile.dart        # User profile & dietary target model[cite: 7]
+│   ├── services/                    # Business logic & API wrappers[cite: 7]
+│   │   ├── ai_service.dart          # Gemini API client & vision handlers[cite: 7]
+│   │   ├── firestore_service.dart   # Cloud Firestore CRUD operations[cite: 7]
+│   │   ├── notification_service.dart# Local notification scheduler[cite: 7]
+│   │   └── weekly_report_service.dart # Weekly summary generator[cite: 7]
+│   ├── utils/
+│   │   └── insight_parser.dart      # Health score & advice extractor[cite: 7]
+│   ├── widgets/                     # Reusable design components[cite: 7]
+│   │   ├── ai_insight_beauty_card.dart # Visual AI advice card[cite: 7]
+│   │   ├── glass_card.dart          # Glassmorphism container[cite: 7]
+│   │   ├── goal_ring.dart           # Radial progress indicator[cite: 7]
+│   │   └── shimmer_loading.dart     # Animated skeletal loader[cite: 7]
+│   └── main.dart                    # Application bootstrap & entry point[cite: 7]
+├── analysis_options.yaml            # Linter rules[cite: 7]
+└── pubspec.yaml                     # Dependencies & package manifest[cite: 7]
+
+```
+
+---
+
+## 🚀 Installation & Local Setup
+
+### Prerequisites
+
+* [Flutter SDK](https://docs.flutter.dev/get-started/install) (v3.19+ recommended)
+* [Dart SDK](https://dart.dev/get-dart)
+* Android Studio or Xcode for emulator/device testing
+* A Google Gemini API Key from [Google AI Studio](https://aistudio.google.com/)
+
+### Quick Start
+
+1. **Clone the repository**:
+```bash
+git clone [https://github.com/your-username/NutriSense-AI.git](https://github.com/your-username/NutriSense-AI.git)
+cd NutriSense-AI
+
+```
+
+
+2. **Install Flutter dependencies**:
+```bash
+flutter pub get
+
+```
+
+
+3. **Configure Firebase**:
+Place your `google-services.json` inside `android/app/` (for Android) or `GoogleService-Info.plist` inside `ios/Runner/` (for iOS).
+
+
+4. **Set Up Environment Variables**:
+Create a `.env` file or supply your Gemini API key inside your app configuration:
+```env
+GEMINI_API_KEY=your_google_gemini_api_key_here
+
+```
+
+
+5. **Run the Application**:
+```bash
+flutter run
+
+```
+
+
+
+---
+
+## ⚙️ Configuration
+
+| Parameter | Default Value | Description |
+| :--- | :--- | :--- |
+| `GEMINI_API_KEY` | `""` | Google Gemini API key used for multimodal meal analysis |
+| `DEFAULT_DAILY_CALORIES` | `2000` | Baseline daily caloric target before custom onboarding |
+| `DEFAULT_HYDRATION_GOAL` | `2500` | Target daily fluid intake (ml) |
+| `ENABLE_DIAGNOSTICS` | `true` | Enables Firebase and AI service connection logs |
+
+---
+
+## 🔌 API & Service Reference
+
+### 1. Gemini AI Meal Analysis (`AIService.analyzeMealImage`)
+
+* **Input**: `File imageFile`, `String userPrompt`
+
+* **Output**: `Future<Map<String, dynamic>>` containing structured macros and advice.
+
+
+* **Example Parsed Result**:
+```json
+{
+  "foodName": "Grilled Chicken Salad with Avocado",
+  "calories": 450,
+  "proteinGrams": 38.5,
+  "carbGrams": 12.0,
+  "fatGrams": 22.0,
+  "healthScore": 9.2,
+  "allergens": ["Tree Nuts"],
+  "insights": "Excellent lean protein source with healthy monounsaturated fats."
+}
+
+```
+
+
+
+### 2. Firestore Sync (`FirestoreService.saveMealEntry`)
+
+* **Method**: Saves a `MealEntry` document to the authenticated user's `meals` sub-collection in Cloud Firestore.
+
+
+
+---
+
+## 🛣️ Future Improvements
+
+* [ ] **Barcode Scanner Integration**: Quick-scan packaged food items via Open Food Facts API.
+* [ ] **Wearable Health Sync**: Native Apple HealthKit and Google Health Connect integrations.
+* [ ] **Dietitian Portal**: Exportable PDF/CSV reports for medical practitioners and clinical nutritionists.
+
